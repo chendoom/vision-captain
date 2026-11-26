@@ -1,0 +1,3 @@
+[submodule "RemotePlay/chiaki-ng-core"]
+	path = RemotePlay/chiaki-ng-core
+	url = https://github.com/chiaki-ng/chiaki-ng-core.git

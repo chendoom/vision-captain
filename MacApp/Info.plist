@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_visionhdmi._tcp</string>
+		<string>_vhdmi-pair._tcp</string>
+		<string>_vhdmi-here._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Vision Captain looks for a capture card plugged into your Mac. While it sends the card's sound it reads the card's picture too, as some cards send sound only then, and its sync test times the flashes in the picture. No picture is kept or sent.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Vision Captain connects your Mac and Vision Pro on your home network, so they can work together and test your connection.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Vision Captain sends your capture card's sound to your Vision Pro.</string>
+</dict>
+</plist>

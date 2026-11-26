@@ -1,0 +1,32 @@
+#!/bin/zsh
+# Runs Core tests, then builds both apps without signing. The headset app is
+# also built for Release, as the archive is, so code that exists only in Debug
+# can't be used outside `#if DEBUG` unnoticed.
+# Usage: scripts/verify.sh [folder for build output]
+set -e
+setopt pipefail
+cd "${0:A:h}/.."
+out=${1:-${TMPDIR:-/tmp}/vision-hdmi-build}
+mkdir -p "$out"
+print "== Catalogue copy"
+cmp catalogue/v2.json Core/Sources/VisionHDMICore/Resources/catalogue.json
+print "== Remote Play framework"
+RemotePlay/build.zsh | tail -1
+print "== Core tests"
+(cd Core && swift test --scratch-path "$out/core" 2>&1 | tail -6)
+print "== Mac app"
+xcodebuild -quiet -project VisionHDMI.xcodeproj -scheme "Vision HDMI Mac" -configuration Debug \
+  -destination 'platform=macOS' -derivedDataPath "$out/mac" CODE_SIGNING_ALLOWED=NO build
+print "== Headset app (simulator)"
+xcodebuild -quiet -project VisionHDMI.xcodeproj -scheme "Vision HDMI" -configuration Debug \
+  -destination 'generic/platform=visionOS Simulator' -derivedDataPath "$out/vision" CODE_SIGNING_ALLOWED=NO build
+print "== Headset app (device)"
+xcodebuild -quiet -project VisionHDMI.xcodeproj -scheme "Vision HDMI" -configuration Debug \
+  -destination 'generic/platform=visionOS' -derivedDataPath "$out/device" CODE_SIGNING_ALLOWED=NO build
+print "== Headset app (device, Release)"
+xcodebuild -quiet -project VisionHDMI.xcodeproj -scheme "Vision HDMI" -configuration Release \
+  -destination 'generic/platform=visionOS' -derivedDataPath "$out/device-release" CODE_SIGNING_ALLOWED=NO build
+print "== Mac app (Release)"
+xcodebuild -quiet -project VisionHDMI.xcodeproj -scheme "Vision HDMI Mac" -configuration Release \
+  -destination 'platform=macOS' -derivedDataPath "$out/mac-release" CODE_SIGNING_ALLOWED=NO build
+print "All passed"

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_visionhdmi._tcp</string>
+		<string>_vhdmi-pair._tcp</string>
+		<string>_vhdmi-here._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Vision Captain shows the picture from your capture card.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Vision Captain connects your Mac and Vision Pro on your home network, so they can work together and test your connection, and finds your PS5 there to play it.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Vision Captain sends your voice to your PS5 for party chat when you turn the microphone on while playing.</string>
+</dict>
+</plist>

@@ -1,0 +1,73 @@
+diff --git a/src/core/net/protocol/remote_play/stream/controller_delivery.hpp b/src/core/net/protocol/remote_play/stream/controller_delivery.hpp
+index 8884d5c..5f84c10 100644
+--- a/src/core/net/protocol/remote_play/stream/controller_delivery.hpp
++++ b/src/core/net/protocol/remote_play/stream/controller_delivery.hpp
+@@ -501,7 +501,7 @@ class ControllerDelivery {
+     std::optional<std::uint64_t> next;
+     if (repeats_left_ != 0 && !recent_history_.empty()) {
+       next = timing::Deadline::after_us(last_history_sent_us_,
+-                                        policy_.history_repeat_interval_us);
++                                        repeat_gap_us());
+     }
+     for (std::size_t id = 0; id < schedules_.size(); ++id) {
+       if (latest_[id]) {
+@@ -526,7 +526,7 @@ class ControllerDelivery {
+     }
+     if (repeats_left_ && !recent_history_.empty() &&
+         now_us >= last_history_sent_us_ &&
+-        now_us - last_history_sent_us_ >= policy_.history_repeat_interval_us) {
++        now_us - last_history_sent_us_ >= repeat_gap_us()) {
+       if (!post_window(recent_history_, 0)) {
+         return unexpected(ControllerDeliveryError::post_failed);
+       }
+@@ -680,6 +680,22 @@ class ControllerDelivery {
+     latched_r2_[id] = false;
+   }
+ 
++  /// @brief How long the next resend waits after the send before it.
++  ///
++  /// Vision Captain: later resends wait longer, see
++  /// history_repeat_gap_halves.
++  ///
++  /// @return Microseconds.
++  auto repeat_gap_us() const noexcept -> std::uint64_t {
++    const auto done = static_cast<std::size_t>(
++        policy_.history_repeats > repeats_left_
++            ? policy_.history_repeats - repeats_left_
++            : 0);
++    const auto halves = history_repeat_gap_halves[std::min(
++        done, history_repeat_gap_halves.size() - 1)];
++    return policy_.history_repeat_interval_us * halves / 2;
++  }
++
+   /// @brief Hides latched buttons and triggers until they are released.
+   ///
+   /// @param id The seat.
+diff --git a/src/core/net/protocol/remote_play/stream/limits.hpp b/src/core/net/protocol/remote_play/stream/limits.hpp
+index 538605d..63c2a45 100644
+--- a/src/core/net/protocol/remote_play/stream/limits.hpp
++++ b/src/core/net/protocol/remote_play/stream/limits.hpp
+@@ -3,6 +3,7 @@
+ /// capacities, PSN route request ids and the default feedback pacing.
+ #pragma once
+ 
++#include <array>
+ #include <cstddef>
+ #include <cstdint>
+ 
+@@ -116,7 +117,14 @@ inline constexpr float default_motion_tolerance = 0.0000001F;
+ inline constexpr auto default_recent_history_events =
+     static_cast<std::uint8_t>(feedback_history_capacity);
+ /// @brief How many times a history window is resent after its first send.
+-inline constexpr std::uint8_t default_history_repeats = 2;
++// Vision Captain: four resends, as chiaki-ng 1.10.1 makes, where this was 2.
++inline constexpr std::uint8_t default_history_repeats = 4;
++/// @brief How long each resend waits after the send before it, in halves of
++/// the repeat interval: with 20 ms, resends 20, 50, 100 and 200 ms after the
++/// window's first send (Vision Captain; chiaki-ng 1.10.1's tail schedule). A
++/// final release lost in a network pause is then mended by a later resend.
++inline constexpr std::array<std::uint64_t, 4> history_repeat_gap_halves{
++    2, 3, 5, 10};
+ /// @brief Whether each button, trigger and touch edge is sent as its own
+ /// history window, so two edges are never merged into one.
+ inline constexpr bool default_per_edge_flush = true;

@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* VisionHDMICore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000031 /* VisionHDMICore */; };
+		A10000000000000000000002 /* VisionHDMICore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000032 /* VisionHDMICore */; };
+		A10000000000000000000003 /* RemotePlayKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000034 /* RemotePlayKit */; };
+		A10000000000000000000004 /* RemotePlayKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000035 /* RemotePlayKit */; };
+		A10000000000000000000005 /* RemotePlayCenterKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000036 /* RemotePlayCenterKit */; };
+		A10000000000000000000006 /* RemotePlayCenterKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000037 /* RemotePlayCenterKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000011 /* Vision HDMI Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Vision HDMI Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000012 /* Vision HDMI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Vision HDMI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A100000000000000000000C1 /* Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Project.xcconfig; path = Config/Project.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A10000000000000000000021 /* Exceptions for "MacApp" folder in "Vision HDMI Mac" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				VisionCaptain.entitlements,
+			);
+			target = A10000000000000000000051 /* Vision HDMI Mac */;
+		};
+		A10000000000000000000022 /* Exceptions for "VisionApp" folder in "Vision HDMI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				VisionCaptain.entitlements,
+			);
+			target = A10000000000000000000052 /* Vision HDMI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000023 /* MacApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000000021 /* Exceptions for "MacApp" folder in "Vision HDMI Mac" target */,
+			);
+			path = MacApp;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000024 /* VisionApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000000022 /* Exceptions for "VisionApp" folder in "Vision HDMI" target */,
+			);
+			path = VisionApp;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000025 /* SharedUI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharedUI;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* VisionHDMICore in Frameworks */,
+				A10000000000000000000003 /* RemotePlayKit in Frameworks */,
+				A10000000000000000000005 /* RemotePlayCenterKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000042 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000002 /* VisionHDMICore in Frameworks */,
+				A10000000000000000000004 /* RemotePlayKit in Frameworks */,
+				A10000000000000000000006 /* RemotePlayCenterKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000061 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000023 /* MacApp */,
+				A10000000000000000000024 /* VisionApp */,
+				A10000000000000000000025 /* SharedUI */,
+				A100000000000000000000C1 /* Project.xcconfig */,
+				A10000000000000000000062 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000062 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000011 /* Vision HDMI Mac.app */,
+				A10000000000000000000012 /* Vision HDMI.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000051 /* Vision HDMI Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000072 /* Build configuration list for PBXNativeTarget "Vision HDMI Mac" */;
+			buildPhases = (
+				A10000000000000000000043 /* Sources */,
+				A10000000000000000000041 /* Frameworks */,
+				A10000000000000000000045 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000023 /* MacApp */,
+				A10000000000000000000025 /* SharedUI */,
+			);
+			name = "Vision HDMI Mac";
+			packageProductDependencies = (
+				A10000000000000000000031 /* VisionHDMICore */,
+				A10000000000000000000034 /* RemotePlayKit */,
+				A10000000000000000000036 /* RemotePlayCenterKit */,
+			);
+			productName = "Vision HDMI Mac";
+			productReference = A10000000000000000000011 /* Vision HDMI Mac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000052 /* Vision HDMI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000073 /* Build configuration list for PBXNativeTarget "Vision HDMI" */;
+			buildPhases = (
+				A10000000000000000000044 /* Sources */,
+				A10000000000000000000042 /* Frameworks */,
+				A10000000000000000000046 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000024 /* VisionApp */,
+				A10000000000000000000025 /* SharedUI */,
+			);
+			name = "Vision HDMI";
+			packageProductDependencies = (
+				A10000000000000000000032 /* VisionHDMICore */,
+				A10000000000000000000035 /* RemotePlayKit */,
+				A10000000000000000000037 /* RemotePlayCenterKit */,
+			);
+			productName = "Vision HDMI";
+			productReference = A10000000000000000000012 /* Vision HDMI.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000081 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = A10000000000000000000071 /* Build configuration list for PBXProject "VisionHDMI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000061;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A10000000000000000000062 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000051 /* Vision HDMI Mac */,
+				A10000000000000000000052 /* Vision HDMI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000045 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A100000000000000000000C1 /* Project.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MARKETING_VERSION = 1.2;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000092 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A100000000000000000000C1 /* Project.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.2;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A10000000000000000000093 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MacApp/VisionCaptain.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacApp/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vision Captain";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VC_BUNDLE_ID)";
+				PRODUCT_NAME = "Vision Captain";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		A10000000000000000000094 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MacApp/VisionCaptain.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacApp/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vision Captain";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VC_BUNDLE_ID)";
+				PRODUCT_NAME = "Vision Captain";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		A10000000000000000000095 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VC_VISION_ENTITLEMENTS)";
+				INFOPLIST_FILE = VisionApp/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vision Captain";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VC_BUNDLE_ID)";
+				PRODUCT_NAME = "Vision Captain";
+				"EXCLUDED_ARCHS[sdk=xrsimulator*]" = x86_64;
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000096 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VC_VISION_ENTITLEMENTS)";
+				INFOPLIST_FILE = VisionApp/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vision Captain";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VC_BUNDLE_ID)";
+				PRODUCT_NAME = "Vision Captain";
+				"EXCLUDED_ARCHS[sdk=xrsimulator*]" = x86_64;
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000071 /* Build configuration list for PBXProject "VisionHDMI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000091 /* Debug */,
+				A10000000000000000000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000072 /* Build configuration list for PBXNativeTarget "Vision HDMI Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000093 /* Debug */,
+				A10000000000000000000094 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000073 /* Build configuration list for PBXNativeTarget "Vision HDMI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000095 /* Debug */,
+				A10000000000000000000096 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000031 /* VisionHDMICore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = VisionHDMICore;
+		};
+		A10000000000000000000032 /* VisionHDMICore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = VisionHDMICore;
+		};
+		A10000000000000000000034 /* RemotePlayKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = RemotePlayKit;
+		};
+		A10000000000000000000035 /* RemotePlayKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = RemotePlayKit;
+		};
+		A10000000000000000000036 /* RemotePlayCenterKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = RemotePlayCenterKit;
+		};
+		A10000000000000000000037 /* RemotePlayCenterKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000033 /* XCLocalSwiftPackageReference "Core" */;
+			productName = RemotePlayCenterKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A10000000000000000000081 /* Project object */;
+}

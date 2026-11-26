@@ -1,0 +1,4 @@
+module VCRemotePlay {
+    header "vc_remote_play.h"
+    export *
+}

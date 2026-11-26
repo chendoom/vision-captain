@@ -1,0 +1,20 @@
+// Settings for both apps that differ from one developer to another.
+//
+// Nothing here signs anything. Unsigned builds work as they are, which is what
+// scripts/verify.sh makes. To sign, for a device or a Mac build that keeps its
+// pairing in the data protection Keychain, copy Local.example.xcconfig to
+// Local.xcconfig beside this file and set your own team there. Local.xcconfig
+// is not tracked.
+
+DEVELOPMENT_TEAM =
+
+// Both apps share one bundle identifier (one App Store record). Under your own
+// team you need your own.
+VC_BUNDLE_ID = dev.chendoom.visioncaptain
+
+// The Vision Pro app asks for Apple's low-latency streaming entitlement. A team
+// that hasn't been given it can't sign with it: set this to nothing in
+// Local.xcconfig, and the app builds without (Wi-Fi play is then less smooth).
+VC_VISION_ENTITLEMENTS = VisionApp/VisionCaptain.entitlements
+
+#include? "Local.xcconfig"

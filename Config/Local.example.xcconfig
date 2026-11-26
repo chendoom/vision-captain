@@ -1,0 +1,10 @@
+// Copy to Local.xcconfig and fill in. Local.xcconfig is not tracked.
+
+// Your Apple developer team, from developer.apple.com > Membership details.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// A bundle identifier registered to that team.
+VC_BUNDLE_ID = com.example.visioncaptain
+
+// Uncomment if your team doesn't have the low-latency streaming entitlement.
+// VC_VISION_ENTITLEMENTS =

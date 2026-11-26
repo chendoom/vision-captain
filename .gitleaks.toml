@@ -1,0 +1,14 @@
+# Settings for gitleaks, which scripts/export-public.zsh runs over the copy to
+# be published. The default rules all apply. Each exception below is one exact
+# line that a rule took for a key and is not one.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Swift enum cases assigned to a variable called key: names of wording, not secrets"
+regexTarget = "line"
+regexes = [
+  '''^\s*key = \.strapSlowGen1$''',
+  '''^\s*key = \.netCarries1440p$''',
+  '''^\s*key = \.netCarries1080p$''',
+]

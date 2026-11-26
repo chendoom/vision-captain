@@ -1,0 +1,32 @@
+{
+  "identifier" : "5C2A9E61-4B1D-4F3B-9F0E-3C6A1D2B7E41",
+  "nonRenewingSubscriptions" : [ ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6A1B2C3D",
+      "localizations" : [
+        {
+          "description" : "A beer for the maker of Vision Captain. It unlocks nothing; everything is already free.",
+          "displayName" : "A beer",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "dev.chendoom.visioncaptain.beer",
+      "referenceName" : "Beer",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "",
+    "_developerTeamID" : "",
+    "_locale" : "en_GB",
+    "_storefront" : "GBR"
+  },
+  "subscriptionGroups" : [ ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
