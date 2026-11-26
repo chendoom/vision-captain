@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // What a setup wizard can learn about a Mac without asking the person.
 // Read-only: it never opens a camera or microphone, and never prints serial numbers or network names.
 import AVFoundation

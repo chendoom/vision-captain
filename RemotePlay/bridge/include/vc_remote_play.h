@@ -1,10 +1,11 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // Vision Captain's Remote Play bridge: a plain C face over chiaki-ng's core
 // (RemotePlay/chiaki-ng-core), so Swift never touches C++.
 //
 // This file is part of Vision Captain. It is licensed under the GNU Affero
 // General Public License, version 3 or (at your option) any later version,
-// with the same additional permissions as chiaki-ng's core. See
-// RemotePlay/chiaki-ng-core/LICENSE.
+// with the additional permissions in LICENSING.md.
 #ifndef VC_REMOTE_PLAY_H
 #define VC_REMOTE_PLAY_H
 

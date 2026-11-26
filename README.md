@@ -276,7 +276,7 @@ xcrun swiftc -O -o /tmp/vtbench vtbench.swift
 
 ## Licence
 
-Vision Captain is free software under the GNU Affero General Public License,
+Copyright © 2026 Chendoom. Vision Captain is free software under the GNU Affero General Public License,
 version 3 or later. The text is in [LICENSE](LICENSE). It comes with no
 warranty.
 

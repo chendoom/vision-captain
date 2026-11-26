@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 
 // The Mac app's one screen: the picture of the home, a card for each platform,

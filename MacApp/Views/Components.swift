@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import SwiftUI
 
 /// Something the person has to put right, such as Local Network access.

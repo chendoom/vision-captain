@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 
 // A plain-language diary of what the Vision Pro's capture viewer saw and did:

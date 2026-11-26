@@ -10,6 +10,8 @@ licence's own text and the practice of the project it builds on.
 
 ## The licence
 
+Copyright © 2026 Chendoom.
+
 Vision Captain is free software. You can redistribute it and modify it under
 the terms of the GNU Affero General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option) any

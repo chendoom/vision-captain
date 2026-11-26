@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 
 // Smooth motion, the capture viewer's frame generation (decided 19 Nov 2026,

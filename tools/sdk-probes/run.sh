@@ -1,4 +1,6 @@
 #!/bin/zsh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Chendoom
 # Type-checks small probes against the newest installed visionOS SDK.
 # A probe in should-fail/ that starts compiling means Apple has opened that API: re-read the plan.
 cd "${0:A:h}" || exit 1

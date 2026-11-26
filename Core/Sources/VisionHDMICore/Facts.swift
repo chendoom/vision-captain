@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 
 // Plain value types describing one setup. The apps fill these in: Core never

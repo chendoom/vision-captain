@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 
 // The rule engine. A pure function of the facts and the catalogue: no I/O, no

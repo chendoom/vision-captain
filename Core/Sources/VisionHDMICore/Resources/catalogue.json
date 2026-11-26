@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "catalogueVersion": 113,
+  "catalogueVersion": 115,
   "updatedOn": "2026-11-26",
   "updateNotice": null,
   "thresholds": {
@@ -32,7 +32,6 @@
   "availableFrom": {"ps5": "1.1"},
   "moreApps": [
     {"id": "cook-captain", "name": "Cook Captain", "blurb": "Bring a whole meal together, on time.", "appStoreID": "6821398126"},
-    {"id": "flow-captain", "name": "Flow Captain", "blurb": "Turn shared plans into clear workflows.", "appStoreID": "6805037246"},
     {"id": "wake-captain", "name": "Wake Captain", "blurb": "Agree wake-up times and check in as a family.", "appStoreID": "6824191409"}
   ],
   "tiers": {
@@ -1630,8 +1629,11 @@
       "tipPending": "Waiting for approval. You'll only be charged once it's approved.",
       "moreAppsHeading": "More from Chendoom",
       "sourceHeading": "Source code",
-      "sourceText": "Vision Captain is free software under the GNU Affero General Public License. This is version {value}. Its source, and that of the Remote Play library it builds on, is public.",
+      "sourceText": "Vision Captain {value}. Copyright © 2026 Chendoom. It is free software under the GNU Affero General Public License, version 3 or later, and comes with no warranty. Its source, and that of the Remote Play library it builds on, is public. Licences shows the licence and every notice for the work it builds on.",
       "sourceButton": "See the source",
+      "licencesButton": "Licences",
+      "licencesTitle": "Licences",
+      "licencesDone": "Done",
       "handoverAskTitle": "Use your Mac's PlayStation sign-in here?",
       "handoverAskText": "Your Mac sent its PlayStation sign-in and PS5 pairings. With them this Vision Pro can play without signing in or pairing again. They are added to what is here.",
       "handoverUse": "Use them",

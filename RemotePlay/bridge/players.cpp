@@ -1,4 +1,5 @@
-// Part of Vision Captain; AGPL-3.0-or-later, see vc_remote_play.h.
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // The people who play, pairing them with a console, and waking it.
 #include <libchiaking/consoles.hpp>
 #include <libchiaking/users.hpp>

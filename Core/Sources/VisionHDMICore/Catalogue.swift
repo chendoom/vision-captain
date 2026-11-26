@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 import Foundation
 import Synchronization
 
@@ -1039,6 +1041,8 @@ public enum ScreenText: String, CaseIterable, Sendable {
     case tipHeading, tipText, tipButton, tipThanks, tipFailed, tipPending, moreAppsHeading
     // Where the app's source is. `sourceText` takes `{value}`, the version and build.
     case sourceHeading, sourceText, sourceButton
+    // The licence and every third-party notice, opened from the source section.
+    case licencesButton, licencesTitle, licencesDone
     // The Vision Pro asks before it takes the Mac's Remote Play sign-in.
     case handoverAskTitle, handoverAskText, handoverUse, handoverNotNow
     case onePartCardMove, onePartCardClose, oneOwnHardware, oneOwnHardwareHelp

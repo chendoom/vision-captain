@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 /// Notices when the sound that arrives is nothing but silence. A capture
 /// stick that can't read the console's signal, such as one sent at 120 Hz,
 /// still sends sound: all of it silent, while both apps say the sound is

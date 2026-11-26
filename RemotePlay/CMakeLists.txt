@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Chendoom
 # Builds chiaki-ng's core and Vision Captain's C bridge over it as static
 # libraries. RemotePlay/build.zsh drives this for each platform.
 cmake_minimum_required(VERSION 3.28)

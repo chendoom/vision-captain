@@ -1,11 +1,17 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // Part of Vision Captain's Remote Play, which builds on chiaki-ng's core.
-// AGPL-3.0-or-later; see RemotePlay/chiaki-ng-core/LICENSE.
 import Foundation
+import RemotePlayNotices
 import VCRemotePlay
 
 /// Vision Captain's way into chiaki-ng's core, the open-source library that
 /// speaks PS5 Remote Play. The UI uses this and never touches the core's C++.
 public enum RemotePlay {
+    /// The folder of licence texts each app carries: Vision Captain's own
+    /// licence and every notice for the work it builds on. See `RemotePlayNotices`.
+    public static var noticesFolder: URL? { RemotePlayNotices.folder }
+
     /// The core's version and the commit it was built from.
     public static var coreVersion: String { String(cString: vcrp_core_version()) }
 

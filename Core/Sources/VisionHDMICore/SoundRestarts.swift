@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 /// Decides when the capture viewer starts the Mac's sound again because it
 /// comes in gulps, and how much of it: see `CaptureViewerModel.judge`, which
 /// tells it each report and does what it says. A restart is a gap in the

@@ -1,4 +1,6 @@
 #!/bin/zsh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Chendoom
 # Runs Core tests, then builds both apps without signing. The headset app is
 # also built for Release, as the archive is, so code that exists only in Debug
 # can't be used outside `#if DEBUG` unnoticed.

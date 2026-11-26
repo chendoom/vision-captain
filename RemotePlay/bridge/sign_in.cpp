@@ -1,4 +1,5 @@
-// Part of Vision Captain; AGPL-3.0-or-later, see vc_remote_play.h.
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // Signing in to PlayStation Network with a code, to learn who plays.
 #include <cstring>
 #include <libchiaking/platform/runtime/stop_token.hpp>

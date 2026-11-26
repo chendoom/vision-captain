@@ -1,4 +1,6 @@
 #!/bin/zsh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Chendoom
 # Builds chiaki-ng's core and Vision Captain's bridge over it into
 # Core/Binaries/VCRemotePlay.xcframework, for the Mac, the Vision Pro and its
 # simulator. The first run takes several minutes; after that the finished

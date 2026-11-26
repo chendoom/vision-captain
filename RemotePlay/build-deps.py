@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Chendoom
 """Builds the libraries chiaki-ng's core needs, as static libraries, for one slice.
 
 Usage: build-deps.py <slice> [--prefix]

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
+import RemotePlayKit
 import StoreKit
 import SwiftUI
 import VisionHDMICore
@@ -10,6 +13,7 @@ struct SupportSection: View {
     @Environment(\.purchase) private var purchase
     @Environment(\.openURL) private var openURL
     @State private var jar = TipJar.shared
+    @State private var showsLicences = false
 
     var body: some View {
         let catalogue = screen.catalogue
@@ -58,7 +62,15 @@ struct SupportSection: View {
                 Wrapped(catalogue.text(.sourceText, value: Self.versionAndBuild))
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                Button(catalogue.text(.sourceButton)) { openURL(source.url) }
+                HStack(spacing: 16) {
+                    Button(catalogue.text(.sourceButton)) { openURL(source.url) }
+                    Button(catalogue.text(.licencesButton)) { showsLicences = true }
+                }
+                .sheet(isPresented: $showsLicences) { LicencesView(catalogue: catalogue) }
+                #if DEBUG
+                // `--licences`: the licences open at launch, for a screenshot.
+                .task { if ProcessInfo.processInfo.arguments.contains("--licences") { showsLicences = true } }
+                #endif
             }
             // The platforms and makers named here are other companies'.
             Wrapped(catalogue.text(.notAffiliated))

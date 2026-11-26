@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 // Part of Vision Captain's Remote Play, which builds on chiaki-ng's core.
-// AGPL-3.0-or-later; see the LICENSE file.
 import Foundation
 
 /// Owns the lifetime of one object made by the core, so that no call can

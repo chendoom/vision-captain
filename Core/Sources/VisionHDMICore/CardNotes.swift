@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 /// What to write down each time the capture viewer looks for its card. It
 /// looks whenever a camera is plugged in or unplugged, so the same answer
 /// comes many times over: each is written once.

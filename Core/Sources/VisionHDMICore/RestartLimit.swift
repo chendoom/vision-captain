@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 /// How often something that has stopped may be started again. A restart that
 /// doesn't take is asked for again at once by whatever noticed it had
 /// stopped, and each try can shut out everything else: a rumble engine made

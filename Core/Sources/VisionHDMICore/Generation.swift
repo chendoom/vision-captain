@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Chendoom
 /// Counts the times something has been started afresh, so work begun before
 /// the latest can tell it is out of date. Work takes the number when it begins
 /// and checks it when it has a result: after a restart the number has moved on

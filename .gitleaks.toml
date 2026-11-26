@@ -1,6 +1,6 @@
-# Settings for gitleaks, which scripts/export-public.zsh runs over the copy to
-# be published. The default rules all apply. Each exception below is one exact
-# line that a rule took for a key and is not one.
+# Settings for gitleaks: `gitleaks detect --no-git --source . --config .gitleaks.toml`.
+# The default rules all apply. Each exception below is one exact line that a
+# rule took for a key and is not one.
 [extend]
 useDefault = true
 
