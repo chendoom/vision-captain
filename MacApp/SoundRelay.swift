@@ -49,7 +49,7 @@ final class SoundRelay: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
     /// its speakers or Bluetooth headphones on it, and sends none.
     func playHere(cardNames: [String]) {
         Task {
-            let allowed = await AVCaptureDevice.requestAccess(for: .audio)
+            let allowed = await microphoneAllowed()
             queue.async { [self] in
                 stopCapture()
                 guard allowed, let device = Self.soundInput(matching: cardNames),
@@ -75,6 +75,21 @@ final class SoundRelay: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
         }
     }
 
+    /// macOS's answer on the microphone, saying while it asks. It asks the
+    /// first time, and again for a build signed differently, such as a
+    /// TestFlight copy after a test build: the sound waits on the Mac's screen.
+    private func microphoneAllowed() async -> Bool {
+        let asks = AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined
+        if asks { queue.async { [self] in onRunning?(.waitingForMicrophone) } }
+        let allowed = await AVCaptureDevice.requestAccess(for: .audio)
+        if asks {
+            queue.async { [self] in
+                if session == nil, smallPieces == nil { onRunning?(.idle) }
+            }
+        }
+        return allowed
+    }
+
     /// Stops sending, such as when the person says to.
     func stop() {
         queue.async { [self] in stopCapture() }
@@ -85,7 +100,7 @@ final class SoundRelay: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
     /// access, the stream is closed and the headset says to use headphones.
     func start(_ sender: SoundStreamSender, cardNames: [String], smallPieces: Bool) {
         Task {
-            let allowed = await AVCaptureDevice.requestAccess(for: .audio)
+            let allowed = await microphoneAllowed()
             queue.async { [self] in
                 wantsSmallPieces = smallPieces
                 begin(sender, cardNames: cardNames, allowed: allowed)
@@ -127,6 +142,9 @@ final class SoundRelay: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
     }
 
     private func begin(_ sender: SoundStreamSender, cardNames: [String], allowed: Bool) {
+        // Closed while macOS asked about the microphone: the headset gave up on
+        // it, and the stream it opened since is the one to keep.
+        guard !sender.hasClosed else { return }
         stopCapture()
         guard allowed, let device = Self.soundInput(matching: cardNames),
               let input = try? AVCaptureDeviceInput(device: device) else {
@@ -151,7 +169,7 @@ final class SoundRelay: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
             format.withLock { $0 = fact }
             log.notice("sound from \(device.localizedName, privacy: .public): \(fact.words, privacy: .public)")
         }
-        let voice = sender.isInDatagrams ? "in datagrams, each piece sent once, marked as \(SoundStreamSender.datagramClassWords)" : sender.isMarkedAsVoice ? "marked as voice" : "not marked as voice: the Vision Pro app is older"
+        let voice = sender.isInDatagrams ? "in datagrams, each piece sent once, marked as \(SoundStreamSender.datagramClassWords)" : sender.isMarkedAsVoice ? "marked as voice" : "not marked as voice: on the main port, as from an older Vision Pro app or after the sound port brought nothing"
         if wantsSmallPieces {
             // Straight from the device, 128 frames at a time: 4 ms old where
             // the capture session's 512 are 12.5 ms old (measured 19 Nov 2026).

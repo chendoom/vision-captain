@@ -170,6 +170,8 @@ struct SoundSendingBadge: View {
             line(symbol: "speaker.wave.2.fill", words: catalogue.text(.soundSendingNow), help: catalogue.text(.soundSendingHelp))
         case .playingHere:
             line(symbol: "laptopcomputer", words: catalogue.text(.soundPlayingHere), help: catalogue.text(.soundPlayingHereHelp))
+        case .waitingForMicrophone:
+            line(symbol: "mic.fill", words: catalogue.text(.soundWaitingForMicrophone), help: catalogue.text(.soundWaitingForMicrophoneHelp))
         }
     }
 

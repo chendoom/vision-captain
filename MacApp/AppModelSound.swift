@@ -1,9 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Chendoom
+import AVFoundation
 import Foundation
 import VisionHDMICore
 
 extension AppModel {
+    /// macOS is asking whether this app may use the microphone, or the answer
+    /// was no, so no capture device's sound can be read for the headset.
+    var soundNeedsMicrophone: Bool {
+        if soundSending == .waitingForMicrophone { return true }
+        let status = AVCaptureDevice.authorizationStatus(for: .audio)
+        return status == .denied || status == .restricted
+    }
+
     // MARK: Sound
 
     /// This Mac's capture devices, whose sound the headset's capture viewer can play.

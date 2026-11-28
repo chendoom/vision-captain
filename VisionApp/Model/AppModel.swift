@@ -104,6 +104,12 @@ final class AppModel {
         isConnected && macFacts?.mac?.captureSound == true
     }
 
+    /// True while the connected Mac may not use the microphone, so it can't
+    /// read its capture device's sound: macOS is asking there, or the answer was no.
+    var macNeedsMicrophone: Bool {
+        isConnected && macFacts?.mac?.soundNeedsMicrophone == true
+    }
+
     /// Where the capture viewer's sound plays: here, on the Mac, or nowhere.
     /// The Vision Pro until the person picks another, and kept between launches
     /// (decided 19 Nov 2026).

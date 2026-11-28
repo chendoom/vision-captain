@@ -247,15 +247,32 @@ import Testing
         #expect(bytes == chunks[0] + chunks[1] + chunks[2])
         #expect(stream.takeDatagramCounts()?.lostFrames == 0)
 
+        #expect(!sender.hasClosed)
+
         // Closing it here tells the Mac, which stops capturing.
         stream.close()
         for _ in 0..<200 where !ended.withLock({ $0 }) {
             try await Task.sleep(for: .milliseconds(25))
         }
         #expect(ended.withLock { $0 })
+        // A start that waited, as for macOS to ask about the microphone, leaves it alone.
+        #expect(sender.hasClosed)
         #expect(isConnected(await host.state), "The sound ending leaves the link up")
         await headset.stop()
         await host.stop()
+    }
+
+    /// While macOS asks on the Mac whether it may use the microphone, the
+    /// headset waits rather than open streams that bring nothing (28 Nov 2026).
+    @Test func aMacWaitingForTheMicrophoneSaysSoAndAnOlderOneSaysNothing() throws {
+        var mac = sampleMac()
+        mac.soundNeedsMicrophone = true
+        let decoded = try JSONDecoder().decode(SetupFacts.self, from: JSONEncoder().encode(SetupFacts(mac: mac)))
+        #expect(decoded.mac?.soundNeedsMicrophone == true)
+
+        mac.soundNeedsMicrophone = nil
+        let older = try JSONDecoder().decode(SetupFacts.self, from: JSONEncoder().encode(SetupFacts(mac: mac)))
+        #expect(older.mac?.soundNeedsMicrophone == nil)
     }
 
     /// The Vision Pro keeps its Wi-Fi awake by sending on the sound connection

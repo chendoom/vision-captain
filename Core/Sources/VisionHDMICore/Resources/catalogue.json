@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogueVersion": 115,
-  "updatedOn": "2026-11-26",
+  "catalogueVersion": 116,
+  "updatedOn": "2026-11-28",
   "updateNotice": null,
   "thresholds": {
     "mbpsFor1080p": 30,
@@ -1143,6 +1143,8 @@
       "soundSendingHelp": "The sound from a capture device plugged into this Mac goes to your Vision Pro's capture viewer, over your home network. Never this Mac's own microphone. To stop it, choose Mac or Off for Sound under the picture in your Vision Pro.",
       "soundPlayingHere": "Playing the capture sound on this Mac",
       "soundPlayingHereHelp": "The sound from a capture device plugged into this Mac plays here, through its speakers or the headphones connected to it, because Sound is set to Mac under the picture in your Vision Pro. Never this Mac's own microphone.",
+      "soundWaitingForMicrophone": "Allow the microphone to send sound",
+      "soundWaitingForMicrophoneHelp": "macOS is asking whether Vision Captain may use the microphone. It needs it to read the sound from a capture device plugged into this Mac for your Vision Pro. Never this Mac's own microphone.",
       "soundTV": "TV or soundbar",
       "soundTVDetail": "On the card's HDMI out. Your Vision Pro's speakers are open, so you hear the room, with no delay.",
       "soundHeadphones": "Headphones on the console",
@@ -1161,6 +1163,8 @@
       "soundFromMacOnWifi": "Your Mac is on Wi-Fi, so the sound crosses Wi-Fi twice. It arrives in bursts and plays later than the picture. A network cable into your Mac steadies it.",
       "captureViewerSoundSilentTitle": "No sound from the capture stick yet",
       "captureViewerSoundSilentDetail": "It often starts by itself within a minute. If it doesn't, and your console is making sound, turn off 120 Hz and VRR in its video settings: a capture stick can't read them.",
+      "captureViewerSoundMicrophoneTitle": "Allow the microphone on your Mac",
+      "captureViewerSoundMicrophoneDetail": "Vision Captain on your Mac needs it to read the capture stick's sound, and only the stick's. Choose Allow on the Mac's screen, or turn on Vision Captain in System Settings, Privacy & Security, Microphone.",
       "cardWorksHere": "Works: it has shown a picture in this Vision Pro.",
       "cardKnownStrap": "Known to work on the strap",
       "cardKnownSound": "Known to work for sound, in a Mac",

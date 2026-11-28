@@ -16,6 +16,9 @@ extension CaptureViewerModel {
     /// How long after Mac Virtual Display closes its own link may still be up,
     /// so a new connection may not take yet and is worth trying again.
     static let desktopLingers = Duration.seconds(75)
+    /// How many times one opening of the viewer goes back to datagrams after
+    /// the usual way stood in for them: see `relaySound`.
+    static let datagramRetries = 2
 
     /// The sound came in gulps this report: several waits of over 30 ms between
     /// pieces in 5 s, where a healthy stream has none.
@@ -293,6 +296,9 @@ extension CaptureViewerModel {
             var quietTries = 0
             // The datagram way brought no sound last time: the next try goes the usual way.
             var datagramsFailed = false
+            // Times the usual way, standing in for datagrams, was closed once
+            // its sound came, to try datagrams again.
+            var datagramRetries = 0
             while !Task.isCancelled {
                 // Nothing to ask for, or the switch is off: look again shortly,
                 // so turning it on or plugging in a stick starts the sound soon.
@@ -302,10 +308,31 @@ extension CaptureViewerModel {
                         self?.diary?.note("No sound from the Mac: it isn't connected, has no capture device with sound, or its Vision Captain is too old to send it")
                     }
                     quietTries = 0
+                    // The microphone warning is for sound coming here; the Mac says it for its own.
+                    if self?.soundWaitsForMicrophone == true { self?.soundWaitsForMicrophone = false }
                     try? await Task.sleep(for: .seconds(1))
                     continue
                 }
                 self?.notedNoMacSound = false
+                // While the Mac may not use the microphone nothing can come, and
+                // a stream that brings nothing sends the next the slower way,
+                // which then stays for as long as it plays: on 28 Nov 2026 macOS
+                // asked on the Mac for over a minute, and the sound came the
+                // slower way after it and broke up every 30 to 50 s. So wait.
+                if app.macNeedsMicrophone {
+                    if self?.soundWaitsForMicrophone == false {
+                        self?.soundWaitsForMicrophone = true
+                        self?.diary?.note("The Mac may not use the microphone, so it can't read the capture device's sound: waiting for Allow on the Mac")
+                    }
+                    quietTries = 0
+                    datagramsFailed = false
+                    try? await Task.sleep(for: .seconds(1))
+                    continue
+                }
+                if self?.soundWaitsForMicrophone == true {
+                    self?.soundWaitsForMicrophone = false
+                    self?.diary?.note("The Mac may use the microphone now")
+                }
                 let ended = AsyncStream<Void>.makeStream()
                 let heard = OnceFlag(markHeard)
                 let onBytes: @Sendable (Data) -> Void = { pcm in
@@ -329,6 +356,7 @@ extension CaptureViewerModel {
                     stream = await app.openSoundDatagrams(onBytes: onBytes, onEnd: onEnd)
                     if stream == nil { self?.diary?.note("The Mac's Vision Captain can't send the sound without resends: using the usual way") }
                 }
+                let standsIn = app.soundWithoutResends && datagramsFailed
                 datagramsFailed = false
                 if stream == nil { stream = await app.openSoundStream(onBytes: onBytes, onEnd: onEnd) }
                 // The viewer closed while the stream was opening: nothing else would close it.
@@ -352,13 +380,38 @@ extension CaptureViewerModel {
                             ? "Sound now comes without resends: each piece sent once, in a datagram"
                             : "Sound comes the usual way, on a connection that resends")
                     }
+                    // Standing in for datagrams that brought nothing: once its
+                    // sound comes the Mac is plainly sending, so datagrams get
+                    // another go. The nothing may have been the Mac, slow to
+                    // start, rather than the network. A few times, then it stays.
+                    let retried = OSAllocatedUnfairLock(initialState: false)
+                    let retry: Task<Void, Never>? = standsIn && !stream.isInDatagrams && datagramRetries < Self.datagramRetries
+                        ? Task { @MainActor [weak self] in
+                            while !Task.isCancelled, !heard.hasFired {
+                                try? await Task.sleep(for: .milliseconds(500))
+                            }
+                            try? await Task.sleep(for: .seconds(2))
+                            guard !Task.isCancelled, let self, self.soundStream === stream else { return }
+                            retried.withLock { $0 = true }
+                            self.diary?.note("Sound from the Mac comes the usual way, standing in for datagrams that brought nothing: trying datagrams again now it's sending")
+                            self.reopeningStream = true
+                            stream.close()
+                        }
+                        : nil
                     for await _ in ended.stream {}
+                    retry?.cancel()
+                    if retried.withLock({ $0 }) { datagramRetries += 1 }
                     // This task was replaced, as when the sound's output is
                     // started again. What follows belongs to the task that took
                     // over: left to run, it could mark the new stream's sound
                     // as not playing, and restarts would stop being judged.
                     if Task.isCancelled { return }
-                    if stream.isInDatagrams, self?.soundFromMac != true { datagramsFailed = true }
+                    // This stream's own sound, not `soundFromMac`, which lasts
+                    // over a reopening. Not the datagrams' fault while the Mac
+                    // couldn't read its capture device at all.
+                    if stream.isInDatagrams, !heard.hasFired, !app.macNeedsMicrophone { datagramsFailed = true }
+                    // Datagrams that stopped coming leave the Mac sending: tell it to stop.
+                    stream.close()
                 }
                 // Closed to be opened again at once: no waiting, and it didn't stop.
                 if self?.reopeningStream == true {

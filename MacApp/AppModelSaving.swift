@@ -93,6 +93,7 @@ extension AppModel {
         shared?.soundStats = soundStats
         shared?.captureSoundFormat = soundRelay.captureFormat
         shared?.desktopLinkUp = desktopLinkUp
+        shared?.soundNeedsMicrophone = soundNeedsMicrophone ? true : nil
         return SetupFacts(mac: shared, headset: nil, answers: answers, testResults: testResults, screen: screenState)
     }
 

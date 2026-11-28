@@ -95,6 +95,14 @@ public final class SoundStreamSender: @unchecked Sendable {
         return (sent, dropped)
     }
 
+    /// True once the headset has closed it or the link dropped. A start that
+    /// waited, as for macOS to ask about the microphone, may find it so.
+    public var hasClosed: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return hasEnded
+    }
+
     /// Runs once, when the headset closes the stream or the link drops. At once,
     /// if it already has.
     public func onEnd(_ handler: @escaping @Sendable () -> Void) {

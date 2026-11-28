@@ -22,6 +22,8 @@ enum SoundSending: Equatable {
     case sending
     /// Playing through this Mac's own output, because the Vision Pro's viewer said so.
     case playingHere
+    /// macOS is asking whether this app may use the microphone, and the sound waits for the answer.
+    case waitingForMicrophone
 }
 
 enum NetworkTestStatus: Equatable {
@@ -123,7 +125,10 @@ final class AppModel {
     let processorLoad = ProcessorLoad()
     /// Shown on this Mac for as long as sound is going out. Whether it goes is
     /// the Vision Pro's switch, under its capture viewer (decided 19 Nov 2026).
-    var soundSending = SoundSending.idle
+    var soundSending = SoundSending.idle {
+        // The headset waits while macOS asks: see `MacFacts.soundNeedsMicrophone`.
+        didSet { if soundSending != oldValue { shareFacts() } }
+    }
     /// Requests for the headset, sent in order by one task.
     @ObservationIgnored private let headsetRequests: AsyncStream<HeadsetRequest>.Continuation
     @ObservationIgnored private let headsetRequestStream: AsyncStream<HeadsetRequest>

@@ -423,4 +423,6 @@ final class OnceFlag: Sendable {
         }
         if first { action() }
     }
+
+    var hasFired: Bool { fired.withLock { $0 } }
 }

@@ -57,6 +57,9 @@ final class CaptureViewerModel {
         if soundBreakingUp {
             now.append(ViewerWarning(id: "sound.breaking", title: catalogue.text(.captureViewerSoundBreakingTitle), detail: catalogue.text(.captureViewerSoundBreakingDetail), isRed: false))
         }
+        if soundWaitsForMicrophone {
+            now.append(ViewerWarning(id: "sound.microphone", title: catalogue.text(.captureViewerSoundMicrophoneTitle), detail: catalogue.text(.captureViewerSoundMicrophoneDetail), isRed: false))
+        }
         if soundIsSilent, soundFromMac {
             now.append(ViewerWarning(id: "sound.silent", title: catalogue.text(.captureViewerSoundSilentTitle), detail: catalogue.text(.captureViewerSoundSilentDetail), isRed: false))
         }
@@ -154,6 +157,8 @@ final class CaptureViewerModel {
     /// The Mac is sending nothing but silence: see `SilenceWatch`.
     var soundIsSilent = false
     var silence = SilenceWatch()
+    /// The Mac may not use the microphone, so no sound can come: see `relaySound`.
+    var soundWaitsForMicrophone = false
     /// The last 30 s of reports, for the diary's summary line.
     var summary = SoundReport(receivedFrames: 0, dryRuns: 0, droppedFrames: 0, holdingMilliseconds: 0)
     var summaryReports = 0
@@ -419,6 +424,7 @@ final class CaptureViewerModel {
         soundStream = nil
         sound.stop()
         soundFromMac = false
+        soundWaitsForMicrophone = false
         diary?.note("Viewer closed")
     }
 

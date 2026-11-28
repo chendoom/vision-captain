@@ -271,6 +271,12 @@ public struct MacFacts: Codable, Sendable, Equatable {
     /// True from a Mac app that can send the sound in datagrams. Set by the
     /// link as it sends the facts.
     public var soundDatagrams: Bool? = nil
+    /// True while this Mac's Vision Captain may not use the microphone, so it
+    /// can't read a capture device's sound: macOS is asking, or the answer was
+    /// no. The headset waits meanwhile: a stream opened then brings nothing,
+    /// and one that brings nothing sends the next the slower way. Nil when it
+    /// may, and from an older Mac app.
+    public var soundNeedsMicrophone: Bool? = nil
     public var syncAtMac: SyncReading? = nil
     /// How busy this Mac was and how much sound it had to drop over the last
     /// few seconds, while the Vision Pro's sync test asks for it.

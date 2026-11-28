@@ -962,6 +962,10 @@ public enum ScreenText: String, CaseIterable, Sendable {
     case letsPlayUpdateMac, letsPlayUpdateHeadset, soundFromMacUpdate
     /// On the Mac, while a capture device's sound goes to the Vision Pro or plays here.
     case soundSendingNow, soundSendingHelp, soundPlayingHere, soundPlayingHereHelp
+    /// On the Mac, while macOS asks whether it may use the microphone to read that sound.
+    case soundWaitingForMicrophone, soundWaitingForMicrophoneHelp
+    /// In the capture viewer, while the Mac may not use the microphone, so no sound can come.
+    case captureViewerSoundMicrophoneTitle, captureViewerSoundMicrophoneDetail
     /// The stream test's row and what it advises.
     /// At the foot of the left section, in both apps.
     case notAffiliated
