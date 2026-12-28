@@ -79,6 +79,15 @@ More on what visionOS offers, with sources, is in
 |---|---|---|---|
 | 25 Nov 2026 | Pauses on the headset's Wi-Fi while streaming from a PS5 | About 110 ms | `Core/Sources/RemotePlayCenterKit/RemotePlayCenter.swift`: with the steadier-on-Wi-Fi setting, a frame is set to show 130 ms ahead and the sound keeps 150 ms in reserve |
 
+## The link's tests on a busy Mac
+
+The tests of the link over loopback, on a Mac with other builds running.
+
+| Date | What was measured | Result | Where the code uses it |
+|---|---|---|---|
+| 19 Nov 2026 | The stream test over loopback at 5 and 20 Mbps, under a load average near 40 | Two frames more than 50 ms late at 5 Mbps, so no rate counted as steady | `LinkLoopbackTests.swift`: the test gets three goes at a steady result, with a warning for each that is not |
+| 18 Dec 2026 | A pairing exchange held to a 0.6 s window, under a load average near 70 | The window could close before the Mac had shown the headset's match | `LinkLoopbackTests.swift`: the exchange runs under the usual window, which is shortened only afterwards |
+
 ## Adding a measurement
 
 When a comment cites a new measurement:

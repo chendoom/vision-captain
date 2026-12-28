@@ -146,7 +146,7 @@ public actor HostLink {
     private static let forgottenPrefix = "forgotten-"
 
     private let keyStore: any PairingKeyStore
-    private let options: LinkOptions
+    private var options: LinkOptions
     private let eventSink: AsyncStream<LinkEvent>.Continuation
     private let inputs: AsyncStream<Input>.Continuation
 
@@ -1030,6 +1030,23 @@ public actor HostLink {
 
     /// Everything held open, including connections that haven't said who they are.
     var connectionCount: Int { connections.count }
+
+    /// Changes `introductionSeconds` for connections accepted from now on, so a
+    /// test can hold its own silent connection to a short limit without holding
+    /// a real headset's handshakes to it too.
+    func useIntroductionSeconds(_ seconds: Double) {
+        options.introductionSeconds = seconds
+    }
+
+    /// Changes `pairingWindowSeconds` and gives an open window that long from
+    /// now, so a test can let a window run out soon without racing a real
+    /// pairing's handshake and messages against the short limit.
+    func usePairingWindowSeconds(_ seconds: Double) {
+        options.pairingWindowSeconds = seconds
+        guard pairingWindow != nil else { return }
+        _ = restartExpiry()
+        showExchange()
+    }
 }
 
 enum LinkNames {
