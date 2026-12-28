@@ -6,7 +6,6 @@ import Observation
 /// Where the live catalogue is read from. This is data only: never scripts,
 /// code, or anything that switches on hidden features (App Review guideline 2.5.2).
 public enum CatalogueSource {
-    /// The repository doesn't exist yet, so a 404 here is normal and stays quiet.
     public static let remoteURL = URL(string: "https://raw.githubusercontent.com/chendoom/vision-hdmi-data/main/v2.json")!
 }
 

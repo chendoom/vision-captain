@@ -51,16 +51,18 @@ It builds for the Mac (Apple silicon and Intel), the Vision Pro and the visionOS
 
 ## Trying it
 
-Signed Debug builds only, at present.
+Let's play's steps and the viewer are in every build. The Mac's window for playing at the
+desk is in Debug builds only.
 
-- **Vision Pro:** open PS5, choose the way "Vision Captain" (first in Ways to play), tap
-  Let's play. It lists what is left: 1. Sign in to PlayStation, 2. Pair with the PS5
-  (Settings, System, Remote Play, Link Device, then its eight digits). Play opens the
-  viewer, which plays the PS5 with the controller connected to the Vision Pro. No Mac is
-  needed.
-- **Mac:** the same Let's play shows the same two steps and a third, "Send to your Vision
-  Pro", which hands the sign-in and the pairing over the apps' own link. The QR code for
-  Sony's page only shows on the Mac, where a phone can scan it.
+- **Vision Pro:** open PS5, choose "Remote Play in Vision Captain" in Ways to play, tap
+  Let's play. Its four pages are Get ready, Sign in to PlayStation, Pair with your PS5
+  (on the PS5: Settings, System, Remote Play, Link Device, then its eight digits) and Play.
+  Play opens the viewer, which plays the PS5 with the controller connected to the Vision
+  Pro. Once all is set up, Let's play starts the game at once. No Mac is needed.
+- **Mac:** Let's play for the same way shows the sign-in and the pairing, then a third step,
+  "Send to your Vision Pro", which hands both over the apps' own link. The Vision Pro asks
+  before it takes them. The QR code for Sony's page only shows on the Mac, where a phone
+  can scan it.
 - **Mac, to play at the desk:** run the Debug app with `--remote-play` for a plain window
   with the steps and the picture. `--find-ps5` prints the consoles for six seconds.
 
@@ -69,19 +71,45 @@ The sign-in, the consoles and the pairing keys are kept in the Keychain, under t
 
 ## What has been tried
 
-As recorded on 25 November 2026. Check the code and the issue list for anything newer.
+This is what this repository records, as of 28 December 2026: its files, the dated comments
+in its source and its commits. The latest dated trial of Remote Play in it is of
+26 November 2026. A trial that isn't recorded here may still have happened.
 
-- Tried on the Mac's plain window with a PS5: sign-in by QR code, pairing by code,
-  picture, sound and controller.
-- Built and **not recorded here as tried on a PS5 or on the headset**: everything in the
-  Vision Pro (the way, Let's play's steps, the viewer as the player with Curved, 3D and
-  Smooth), the hand-over from the Mac, rumble, trigger effects, the light bar, the
-  microphone, the PS5's keyboard, surround and 3D audio, HDR, the data rate, play away from
-  home, pairing through the PlayStation account, and the NAT check (in the bridge, not yet
-  on a screen).
-- Not known: whether visionOS lets the app broadcast to find the PS5 ("Try every address
-  in turn" is the fallback), and whether rumble and trigger effects reach a controller
-  connected to the Vision Pro.
+**On the Mac's plain window, with a PS5** (recorded 25 November 2026): sign-in by QR code,
+pairing by code, picture, sound and controller.
+
+**In the Vision Pro, with a PS5:**
+
+| Date | What the record says | Where |
+|---|---|---|
+| 25 Nov 2026 | A PS5 was streamed to the headset over Wi-Fi, which paused for about 110 ms at a time | [docs/measurements.md](../docs/measurements.md) |
+| 25 Nov 2026 | The picture stuttered when each frame was shown as it arrived. Frames are now shown at a steady beat | `CapturePipe.swift` |
+| 25 Nov 2026 | Rumble failed: the system's haptics service dropped every engine as it started, and the controller's presses stopped arriving. The code now uses the plain haptics player and limits its tries | `RemotePlayController.swift` |
+| 26 Nov 2026 | Started before the PS5 had answered on the home network, a game went through PlayStation Network and took half a minute to show a picture. The app now waits up to three seconds for an answer first | `RemotePlayCenter.swift` |
+| 26 Nov 2026 | The PS button opened the Vision Pro's Home. It is the game's only when the person's Home-button setting lets apps handle it | `RemotePlayController.swift` |
+| 26 Nov 2026 | With the screen curved, the controller's presses didn't arrive. The curved screen can now be looked at, which is what sends them to the viewer | `PictureScreen.swift` |
+| 26 Nov 2026 | A PS5 that refused to play showed only a black picture, as the words over it were not seen. They now float in front of the window | `CaptureViewerView.swift` |
+| Not dated | A little judder on fast pans over Wi-Fi, which a network cable into the headset removes. The way is marked as tested | `catalogue/v2.json`, `ps5-vision-captain` |
+
+Also found in play on 26 November 2026, without saying on which device: Play straight after
+Stop was refused as "in use", so the app now tries again by itself (`PlayStart.swift`).
+
+These say what was found and what the code does about it now. Nothing here records a second
+trial after a change.
+
+**Built, and not recorded as tried on a PS5:**
+
+- In the Vision Pro: the stream's sound, 3D and Smooth on the PS5's picture, Steadier on
+  Wi-Fi, and the hand-over from the Mac.
+- On either device: rumble since the change above, trigger effects, the light bar, tilt and
+  turn, the microphone, the PS5's keyboard, surround and 3D audio, HDR, the choice of data
+  rate, play away from home, an account id in place of signing in, pairing through the
+  PlayStation account, waking the PS5, resting it on Stop, the patched resends of
+  controller input, and the NAT check (in the bridge, not yet on a screen).
+
+**Not known:** whether visionOS lets the app broadcast to find the PS5 ("Try every address
+in turn" is the fallback), and whether rumble and trigger effects reach a controller
+connected to the Vision Pro.
 
 ## What is in the bridge
 
@@ -103,9 +131,10 @@ session and the viewer's `CapturePipe`. `Core/Sources/RemotePlayCenterKit/Remote
 both apps use.
 
 Not built yet: the DualSense's fine haptics as themselves (they are played as rumble), the
-controller's speaker, more than one controller, wording in the catalogue (the steps, the
-viewer's PS5 menu and overlay are plain English in the code), and Remote Play's own numbers
-in the app's red, yellow and green verdict.
+controller's speaker, more than one controller, and Remote Play's own numbers in the app's
+red, yellow and green verdict. The words of the steps, the overlay and the viewer's PS5
+controls are in the catalogue; the names of the viewer menu's tabs are still plain English
+in the code.
 
 ## Licence and releases
 

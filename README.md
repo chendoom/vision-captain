@@ -16,15 +16,16 @@ the app's earlier name.
   you can with a compromise; green, as good as it gets. Each part has its own
   tests, fixes and settings. Both apps show the same screen from shared code.
 - **Shows a capture card's picture in the headset.** A USB capture card on a
-  Developer Strap is shown in a viewer with low lag. The viewer can sharpen
-  the picture, smooth 30 fps to 60, curve the screen, and show it in 3D from
-  an estimate of depth.
+  Developer Strap is shown in a viewer with low lag. The viewer can smooth
+  30 fps to 60, curve the screen, and show the picture in 3D from an estimate
+  of depth.
 - **Relays a capture card's sound from the Mac.** visionOS gives an app no
   sound from a capture card, so the Mac app can send that sound to the headset
   over an encrypted link between the two apps.
-- **Plays a PS5 by Remote Play.** The Vision Pro app, or the Mac app, signs in
-  to PlayStation Network, pairs with a PS5 on the home network and plays it
-  with a controller. No capture card or Mac is needed for this. It is built on
+- **Plays a PS5 by Remote Play.** The Vision Pro app signs in to PlayStation
+  Network, pairs with a PS5 on the home network and plays it with a
+  controller. No capture card or Mac is needed for this. The Mac app can do
+  the sign-in and pairing instead and send them across. It is built on
   [chiaki-ng's core](https://github.com/chiaki-ng/chiaki-ng-core), an
   open-source library that speaks Sony's Remote Play. See
   [RemotePlay/README.md](RemotePlay/README.md) for what has been tried and
@@ -166,7 +167,7 @@ how to build without it; Wi-Fi play is then less smooth.
 |---|---|
 | `Core/` | A Swift package. `VisionHDMICore`: the rules behind the screen, the network tests, the catalogue reader, and the paired, encrypted link between the apps. `RemotePlayKit`: the Swift face of Remote Play. No views. Its tests are in `Core/Tests` |
 | `MacApp/` | The Mac app: what it detects about the Mac, the encode test, the sound relay |
-| `VisionApp/` | The Vision Pro app: the capture viewer, sharpening, smoothing, depth, and Remote Play's player |
+| `VisionApp/` | The Vision Pro app: the viewer, which plays a capture card or Remote Play, its smoothing and depth, and the sharpness and smoothness tests |
 | `SharedUI/` | SwiftUI both apps use: the one screen, its panels, and Remote Play's steps |
 | `RemotePlay/` | chiaki-ng's core as a submodule, the patches put on it, the C++ bridge over it, and the scripts that build the framework. See [RemotePlay/README.md](RemotePlay/README.md) |
 | `catalogue/` | `v2.json`: the facts about hardware, the rules' inputs and every word the apps show. The apps carry a copy and can download a newer one |
