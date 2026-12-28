@@ -27,7 +27,8 @@ import VisionHDMICore
 /// - `--pairing-sample <waiting|code|matched|stopped>`: with `--guide code`, the pairing box in
 ///   that state with a made-up code.
 /// - `--settings`: Settings in the main window, listing two sample headsets.
-/// - `--open-all`: every part of the open platform's panel open, for screenshots.
+/// - `--open-all`: every part of the open platform's panel open, and the help in the
+///   next step's box, for screenshots.
 /// - `--window <width>x<height>`: the window's size, for screenshots.
 /// - `--scroll-bottom`: the platform's panel scrolled to its end, for screenshots.
 /// - `--run-internet-test`: start the internet test once the app is up.

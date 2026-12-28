@@ -100,7 +100,16 @@ enum Palette {
 struct HelpDisclosure<Content: View>: View {
     let title: String
     @ViewBuilder var content: Content
-    @State private var isOpen = false
+    @State private var isOpen = Self.startsOpen
+
+    /// Closed, except in a debug launch with `--open-all`.
+    private static var startsOpen: Bool {
+        #if DEBUG
+        DebugLaunch.current.openAll
+        #else
+        false
+        #endif
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

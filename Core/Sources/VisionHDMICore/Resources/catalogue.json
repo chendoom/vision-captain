@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogueVersion": 116,
-  "updatedOn": "2026-11-28",
+  "catalogueVersion": 117,
+  "updatedOn": "2026-12-28",
   "updateNotice": null,
   "thresholds": {
     "mbpsFor1080p": 30,
@@ -1293,7 +1293,7 @@
       "oneOpenTitle": "Open Vision Captain in your Vision Pro",
       "oneOpenText": "Press the Digital Crown, then open Vision Captain. If either device asks to find devices on your local network, choose Allow. This moves on by itself when this Mac sees it.",
       "oneOpenHelpTitle": "Not installed yet?",
-      "oneOpenHelp": "For now, Vision Captain for Vision Pro is for testers. It isn't on the App Store or TestFlight yet, so it's installed from Xcode on this Mac. Keep this window where you can see it.",
+      "oneOpenHelp": "Get Vision Captain for Vision Pro from the App Store on your Vision Pro. It's one purchase with this Mac app. Keep this window where you can see it.",
       "oneReconnectTitle": "Connecting to your Vision Pro",
       "oneReconnectText": "Your Vision Pro has paired with this Mac before, so it connects by itself in a few seconds. If it can't, a code appears here.",
       "oneCodeTitle": "Type this code in your Vision Pro",

@@ -198,6 +198,14 @@ import Testing
         #expect(Set(catalogue.wording.screens.keys) == known, "An entry nothing reads")
     }
 
+    @Test func noScreenTextSaysTheAppIsOnlyForTesters() {
+        for (key, text) in catalogue.wording.screens {
+            for word in ["Xcode", "TestFlight", "testers"] {
+                #expect(!text.localizedCaseInsensitiveContains(word), "\(key): \(word)")
+            }
+        }
+    }
+
     @Test func aMissingScreenTextFallsBackToTheBuiltInWords() throws {
         let edited = try Catalogue.decode(CatalogueFile.edited { object in
             var wording = object["wording"] as? [String: Any] ?? [:]
