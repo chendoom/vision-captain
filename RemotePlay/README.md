@@ -99,8 +99,8 @@ trial after a change.
 
 **Built, and not recorded as tried on a PS5:**
 
-- In the Vision Pro: the stream's sound, 3D and Smooth on the PS5's picture, Steadier on
-  Wi-Fi, and the hand-over from the Mac.
+- In the Vision Pro: signing in and pairing on its own pages, the stream's sound, 3D and
+  Smooth on the PS5's picture, Steadier on Wi-Fi, and the hand-over from the Mac.
 - On either device: rumble since the change above, trigger effects, the light bar, tilt and
   turn, the microphone, the PS5's keyboard, surround and 3D audio, HDR, the choice of data
   rate, play away from home, an account id in place of signing in, pairing through the
@@ -132,9 +132,10 @@ both apps use.
 
 Not built yet: the DualSense's fine haptics as themselves (they are played as rumble), the
 controller's speaker, more than one controller, and Remote Play's own numbers in the app's
-red, yellow and green verdict. The words of the steps, the overlay and the viewer's PS5
-controls are in the catalogue; the names of the viewer menu's tabs are still plain English
-in the code.
+red, yellow and green verdict. Most of the words of the steps, the overlay and the
+viewer's PS5 controls are in the catalogue. Some in the viewer's menu are still plain
+English in the code, among them its tab names, its statistics line, the note under Sound
+and Test rumble.
 
 ## Licence and releases
 
